@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadMeals, saveMeals } from "@/lib/storage";
 import type { Meal, Targets } from "@/lib/types";
 import { getTotals } from "@/lib/nutrition";
 import NextMealCard from "@/components/NextMealCard";
@@ -16,13 +17,21 @@ type TodayDashboardProps = {
 export default function TodayDashboard({ initialMeals, targets}: TodayDashboardProps) {
     const [meals, setMeals] = useState(initialMeals);
 
+    useEffect(() => {
+        const saved = loadMeals();
+        if (saved) {
+            setMeals(saved);
+        }
+    }, []);
+
     function toggleMeal(id: string) {
-        setMeals((current) =>
-            current.map((meal) =>
-                meal.id === id ? { ...meal, logged: !meal.logged } : meal
-            )
+        const updated = meals.map((meal) =>
+            meal.id === id ? { ...meal, logged: !meal.logged } : meal
         );
-    }
+        setMeals(updated);
+        saveMeals(updated);
+    };
+    
 
     const totals = getTotals(meals);
     const caloriesLeft = Math.max(targets.calories - totals.calories, 0);
