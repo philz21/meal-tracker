@@ -1,7 +1,4 @@
-import MacroBar from "@/components/MacroBar";
-import CalorieRing from "@/components/CalorieRing";
-import MealList from "@/components/MealList";
-import NextMealCard from "@/components/NextMealCard";
+import Link from "next/link";
 import { sampleMeals, targets } from "@/lib/sampleData";
 import { getTotals } from "@/lib/nutrition";
 import TodaysDate from "@/components/TodayDate";
@@ -24,7 +21,10 @@ export default function Home() {
     <main className="min-h-screen bg-stone-100 p-5 text-gray-900">
       <TodaysDate />
       <h1 className="text-3xl font-bold">Today</h1>
-      <TodayDashboard initialMeals={sampleMeals} targets={targets} />
+      <Link href="/goals" className="rounded-full bg-white px-4 py-2 text-sm font-semibold">
+        Goals
+      </Link>
+      <TodayDashboard initialMeals={sampleMeals} initialTargets={targets} />
 
 
 

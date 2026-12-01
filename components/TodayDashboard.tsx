@@ -1,20 +1,21 @@
-"use client"
+"use client";
 
 import { useEffect, useState } from "react";
-import { loadMeals, saveMeals } from "@/lib/storage";
+import { loadMeals, saveMeals, loadProfile } from "@/lib/storage";
 import type { Meal, Targets } from "@/lib/types";
 import { getTotals } from "@/lib/nutrition";
 import NextMealCard from "@/components/NextMealCard";
 import CalorieRing from "@/components/CalorieRing";
 import MacroBar from "@/components/MacroBar";
-import MealList from "@/components/MealList"
+import MealList from "@/components/MealList";
+import { calculateTargets } from "@/lib/goals";
 
 type TodayDashboardProps = {
-    initialMeals: Meal[]
-    targets: Targets;
+    initialMeals: Meal[];
+    initialTargets: Targets;
 };
 
-export default function TodayDashboard({ initialMeals, targets}: TodayDashboardProps) {
+export default function TodayDashboard({ initialMeals, initialTargets}: TodayDashboardProps) {
     const [meals, setMeals] = useState(initialMeals);
 
     useEffect(() => {
@@ -28,25 +29,25 @@ export default function TodayDashboard({ initialMeals, targets}: TodayDashboardP
         const updated = meals.map((meal) =>
             meal.id === id ? { ...meal, logged: !meal.logged } : meal
         );
-        setMeals(updated);
-        saveMeals(updated);
-    };
+        setMeals(updated);              // update the screen
+        saveMeals(updated);             // remember it in localStorage
+    }
     
 
     const totals = getTotals(meals);
-    const caloriesLeft = Math.max(targets.calories - totals.calories, 0);
+    const caloriesLeft = Math.max(initialTargets.calories - totals.calories, 0);
 
     const macros = [
-        { label: "Protein", current: totals.protein, target: targets.protein, colour: "#1D4ED8" },
-        { label: "Carbs", current: totals.carbs, target: targets.carbs, colour: "#0F766E" },
-        { label: "Fat", current: totals.fat, target: targets.fat, colour: "#b36b07" },
+        { label: "Protein", current: totals.protein, target: initialTargets.protein, colour: "#1D4ED8" },
+        { label: "Carbs", current: totals.carbs, target: initialTargets.carbs, colour: "#0F766E" },
+        { label: "Fat", current: totals.fat, target: initialTargets.fat, colour: "#b36b07" },
     ];
 
     return (
         <>
             <NextMealCard meals={meals} caloriesLeft={caloriesLeft} onLog={toggleMeal} />
 
-            <CalorieRing eaten={totals.calories} target={targets.calories} />
+            <CalorieRing eaten={totals.calories} target={initialTargets.calories} />
 
             <section className="mt-4 flex flex-col gap-4 rounded-2xl bg-white p-5">
                 {macros.map((macro) => (

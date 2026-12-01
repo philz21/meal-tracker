@@ -1,4 +1,5 @@
-import { Meal } from "./types";
+import { Meal, Profile } from "./types";
+
 
 function todayKey() {
     const date = new Date().toLocaleDateString("en-CA");
@@ -19,5 +20,24 @@ export function saveMeals(meals: Meal[]) {
         localStorage.setItem(todayKey(), JSON.stringify(meals));
     } catch {
         // Storage is full or blocked (e.g. some private browsing modes), so skip saving
+    }
+}
+
+const PROFILE_KEY = "meal-tracker:profile";
+
+export function loadProfile(): Profile | null {
+    try {
+        const saved = localStorage.getItem(PROFILE_KEY);
+        return saved ? (JSON.parse(saved) as Profile) : null;
+    } catch {
+        return null
+    }
+}
+
+export function saveProfile(profile: Profile) {
+    try {
+        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+    } catch {
+        // storage unavailable, skip saving
     }
 }

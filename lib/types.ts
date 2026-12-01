@@ -15,3 +15,16 @@ export type Targets = {
     carbs: number;
     fat: number;
 };
+
+export type Sex = "male" | "female";
+export type ActivityLevel = "light" | "moderate" | "very";
+export type Pace = "lean" | "steady" | "fast";
+
+export type Profile = {
+    sex: Sex;
+    age: number;
+    heightCm: number;
+    weightKg: number;
+    activity: ActivityLevel;
+    pace: Pace;
+};
