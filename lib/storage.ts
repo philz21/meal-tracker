@@ -1,43 +1,58 @@
-import { Meal, Profile } from "./types";
+import { write } from "fs";
+import { PlannedMeal, Profile } from "./types";
 
+// -------General helpers ------
 
-function todayKey() {
-    const date = new Date().toLocaleDateString("en-CA");
-    return `meal-tracker:${date}`;
-}
-
-export function loadMeals(): Meal[] | null {
+function readJson<T>(key: string): T | null {
     try {
-        const saved = localStorage.getItem(todayKey());
-        return saved ? (JSON.parse(saved) as Meal[]) : null;
+        const saved = localStorage.getItem(key);
+        return saved ? (JSON.parse(saved) as T) : null;
     } catch {
         return null;
     }
 }
 
-export function saveMeals(meals: Meal[]) {
+function writeJson(key: string, value: unknown) {
     try {
-        localStorage.setItem(todayKey(), JSON.stringify(meals));
+        localStorage.setItem(key, JSON.stringify(value));
     } catch {
-        // Storage is full or blocked (e.g. some private browsing modes), so skip saving
+        // Storage unavailable, so skip saving
     }
 }
 
-const PROFILE_KEY = "meal-tracker:profile";
+// ----- Meal plan -----
 
-export function loadProfile(): Profile | null {
-    try {
-        const saved = localStorage.getItem(PROFILE_KEY);
-        return saved ? (JSON.parse(saved) as Profile) : null;
-    } catch {
-        return null
-    }
+export function loadPlan() {
+    return readJson<PlannedMeal[]>("meal-tracker:plan");
+}
+
+export function savePlan(plan: PlannedMeal[]) {
+    writeJson("meal-tracker:plan", plan)
+}
+
+// ---- Today's log ----
+
+function todayLogKey() {
+    const date = new Date().toLocaleDateString("en-CA");
+    return `meal-tracker:log:${date}`;
+}
+
+export function loadLoggedIds() {
+    return readJson<string[]>(todayLogKey()) ?? [];
+}
+
+export function saveLoggedIds(ids: string[]) {
+    writeJson(todayLogKey(), ids);
+}
+
+// ---- Profile ----
+
+export function loadProfile() {
+    return readJson<Profile>("meal-tracker:profile");
 }
 
 export function saveProfile(profile: Profile) {
-    try {
-        localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
-    } catch {
-        // storage unavailable, skip saving
-    }
+    writeJson("meal-tracker:profile", profile);
 }
+
+

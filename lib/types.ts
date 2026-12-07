@@ -1,12 +1,16 @@
-export type Meal = {
-  id: string;
-  name: string;
-  time: string;
-  logged: boolean;
-  calories: number;
-  protein: number;
-  carbs: number;
-  fat: number;
+export type PlannedMeal = {
+    id: string;
+    name: string;
+    time: string;
+    calories: number;
+    protein: number;
+    carbs: number;
+    fat: number;
+
+};
+
+export type Meal = PlannedMeal & {
+    logged: boolean
 };
 
 export type Targets = {
