@@ -1,4 +1,8 @@
-"use client";
+// The "brain" of the Today screen. It owns the meal plan, today's log and
+// the targets, works out the totals, and passes everything down to the
+// components that display it. Children report clicks back up via toggleMeal.
+
+"use client"; // Runs in the browser: uses state, clicks and localStorage
 
 import { useEffect, useState } from "react";
 import { loadPlan, loadLoggedIds, saveLoggedIds, loadProfile } from "@/lib/storage";
@@ -11,14 +15,15 @@ import MealList from "@/components/MealList";
 import { calculateTargets } from "@/lib/goals";
 
 type TodayDashboardProps = {
-    initialPlan: PlannedMeal[];
-    initialTargets: Targets;
+    initialPlan: PlannedMeal[];  // sample meals, used until a saved plan loads
+    initialTargets: Targets;    // sample targets, used until a saved profile loads
 };
 
 export default function TodayDashboard({ initialPlan, initialTargets}: TodayDashboardProps) {
-    const [plan, setPlan] = useState(initialPlan);  // my meals (name, time, macros)
-    const [loggedIds, setLoggedIds] = useState<string[]>([]); // e.g. ["1", "2"]
-    const [targets, setTargets] = useState(initialTargets)
+    // ----- State ------
+    const [plan, setPlan] = useState(initialPlan);  // planned meals
+    const [loggedIds, setLoggedIds] = useState<string[]>([]); // Ids eaten today
+    const [targets, setTargets] = useState(initialTargets) // daily targets
 
     useEffect(() => {
         const savedPlan = loadPlan();
@@ -32,13 +37,18 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
         if (profile) {
             setTargets(calculateTargets(profile));
         }
-    }, []);
+    }, []); // [] = run once only
 
+    // ---- Combine the plan and today's log ----
+    // Each planned meal gets logged: true/false depending on whether its id
+    // is in today's log. Calculated fresh every render, never stored.
     const meals: Meal[] = plan.map((meal) => ({
         ...meal,
         logged: loggedIds.includes(meal.id),
     }));
 
+    // runs when a meal is clicked. flips it: unlogged > logged, or logged > unlogged.
+    // links to NextMealCard and MealList so the can report clicks
     function toggleMeal(id: string) {
         const updated = loggedIds.includes(id)
          ?loggedIds.filter((loggedId) => loggedId !== id)
@@ -48,7 +58,7 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
         saveLoggedIds(updated); // Save straight away so logged meals are still there after refresh
     }
     
-
+    //numbers for Calorie ring
     const totals = getTotals(meals);
     const caloriesLeft = Math.max(targets.calories - totals.calories, 0);
 
@@ -58,6 +68,7 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
         { label: "Fat", current: totals.fat, target: targets.fat, colour: "#b36b07" },
     ];
 
+    // visible display
     return (
         <>
             <NextMealCard meals={meals} caloriesLeft={caloriesLeft} onLog={toggleMeal} />
