@@ -13,6 +13,9 @@ export default function Home() {
         <Link href="/goals" className="rounded-full bg-white px-4 py-2 text-sm font-semibold">
           Goals
         </Link>
+        <Link href="/plan" className="rounded-full bg-white px-4 py-2 text-sm font-semibold">
+        Plan
+        </Link>
       </div>
       <TodayDashboard initialPlan={samplePlan} initialTargets={targets} />
 
