@@ -22,9 +22,9 @@ const dailySurplus: Record<Pace, number> = {
 export const defaultProfile: Profile = {
     sex: "male",
     age: 22,
-    heightCm:203,
-    weightKg:117,
-    activity: "very",
+    heightCm: 203,
+    weightKg: 117,
+    activity: "moderate",
     pace: "lean",
 };
 
@@ -32,7 +32,7 @@ export const defaultProfile: Profile = {
 export function calculateTargets(profile: Profile): Targets {
     // 1. BMR: calories burned at rest (Mifflin-St Jeor formula)
     const bmr =
-        10 * profile.weightKg + 
+        10 * profile.weightKg +
         6.25 * profile.heightCm -
         5 * profile.age +
         (profile.sex === "male" ? 5 : -161);
@@ -42,11 +42,11 @@ export function calculateTargets(profile: Profile): Targets {
 
     // 3. Target: maintenance + bulking surplus, rounded to the nearest 50
     const calories = Math.round((maintenance + dailySurplus[profile.pace]) / 50) * 50;
-    
+
     const protein = Math.round(profile.weightKg * 1.8);
     const fat = Math.round((calories * 0.25) / 9);
     const carbs = Math.round((calories - protein * 4 - fat * 9) / 4)
 
-    return { calories, protein, carbs, fat}
+    return { calories, protein, carbs, fat }
 
 }
