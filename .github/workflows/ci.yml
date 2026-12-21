@@ -1,0 +1,34 @@
+# Runs on every push to main and on every pull request.
+# Checks the code the same way you would on your own machine.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Download the repo's code onto GitHub's machine
+      - uses: actions/checkout@v4
+
+      # 2. Install Node.js (same major version as your laptop)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # 3. Install exactly the package versions in package-lock.json
+      - run: npm ci
+
+      # 4. Check code style and common mistakes
+      - run: npm run lint
+
+      # 5. Run the unit tests
+      - run: npm test
+
+      # 6. Make sure the production build works
+      - run: npm run build

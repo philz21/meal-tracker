@@ -3,8 +3,6 @@
 // components that display it. Children report clicks back up via toggleMeal.
 
 "use client"; // Runs in the browser: uses state, clicks and localStorage
-
-import { useState } from "react";
 import { saveLoggedIds, todayLogKey, PLAN_KEY, PROFILE_KEY } from "@/lib/storage";
 import type { Meal, Targets, PlannedMeal, Profile } from "@/lib/types";
 import { getTotals } from "@/lib/nutrition";
