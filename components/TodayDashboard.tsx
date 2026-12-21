@@ -5,28 +5,30 @@
 "use client"; // Runs in the browser: uses state, clicks and localStorage
 
 import { useState } from "react";
-import { loadPlan, loadLoggedIds, saveLoggedIds, loadProfile } from "@/lib/storage";
-import type { Meal, Targets, PlannedMeal } from "@/lib/types";
+import { saveLoggedIds, todayLogKey, PLAN_KEY, PROFILE_KEY } from "@/lib/storage";
+import type { Meal, Targets, PlannedMeal, Profile } from "@/lib/types";
 import { getTotals } from "@/lib/nutrition";
 import NextMealCard from "@/components/NextMealCard";
 import CalorieRing from "@/components/CalorieRing";
 import MacroBar from "@/components/MacroBar";
 import MealList from "@/components/MealList";
 import { calculateTargets } from "@/lib/goals";
+import { useStoredJson } from "@/lib/usedStoredJson";
 
 type TodayDashboardProps = {
     initialPlan: PlannedMeal[];  // sample meals, used until a saved plan loads
     initialTargets: Targets;    // sample targets, used until a saved profile loads
 };
 
+const NO_LOGGED_IDS: string[] = [];
+
 export default function TodayDashboard({ initialPlan, initialTargets}: TodayDashboardProps) {
     // ----- State ------
-    const [plan] = useState(() => loadPlan() ?? initialPlan);  // planned meals
-    const [loggedIds, setLoggedIds] = useState(() => loadLoggedIds()); // Ids eaten today
-    const [targets] = useState(() => {
-        const profile = loadProfile();
-        return profile ? calculateTargets(profile) : initialTargets;
-    }); // daily targets
+    const plan = useStoredJson<PlannedMeal[]>(PLAN_KEY, initialPlan); // planned meals
+    const loggedIds = useStoredJson<string[]>(todayLogKey(), NO_LOGGED_IDS);
+    const profile = useStoredJson<Profile | null>(PROFILE_KEY, null);
+    
+    const targets = profile ? calculateTargets(profile) : initialTargets
 
 
     // ---- Combine the plan and today's log ----
@@ -43,8 +45,7 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
         const updated = loggedIds.includes(id)
          ?loggedIds.filter((loggedId) => loggedId !== id)
          : [...loggedIds, id];
-        
-        setLoggedIds(updated);              
+                     
         saveLoggedIds(updated); // Save straight away so logged meals are still there after refresh
     }
     
