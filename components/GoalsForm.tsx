@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ActivityLevel, Pace, Profile, Sex } from "@/lib/types";
 import { calculateTargets, defaultProfile } from "@/lib/goals";
@@ -9,15 +9,8 @@ import { loadProfile, saveProfile } from "@/lib/storage";
 const inputClass = "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 font-normal";
 
 export default function GoalsForm() {
-    const [profile, setProfile] = useState<Profile>(defaultProfile);
+    const [profile, setProfile] = useState<Profile>(() => loadProfile() ?? defaultProfile);
     const [saved, setSaved] = useState(false);
-
-    useEffect(() => {
-        const stored = loadProfile();
-        if (stored) {
-            setProfile(stored)
-        }
-    }, []);
 
     const targets = calculateTargets(profile);
 

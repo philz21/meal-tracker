@@ -1,4 +1,4 @@
-import type { Meal, PlannedMeal } from "./types";
+import type { PlannedMeal } from "./types";
 
 export const targets = { calories: 4000, protein: 190, carbs: 470, fat: 110 };
 

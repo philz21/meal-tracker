@@ -4,7 +4,7 @@
 
 "use client"; // Runs in the browser: uses state, clicks and localStorage
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { loadPlan, loadLoggedIds, saveLoggedIds, loadProfile } from "@/lib/storage";
 import type { Meal, Targets, PlannedMeal } from "@/lib/types";
 import { getTotals } from "@/lib/nutrition";
@@ -21,23 +21,13 @@ type TodayDashboardProps = {
 
 export default function TodayDashboard({ initialPlan, initialTargets}: TodayDashboardProps) {
     // ----- State ------
-    const [plan, setPlan] = useState(initialPlan);  // planned meals
-    const [loggedIds, setLoggedIds] = useState<string[]>([]); // Ids eaten today
-    const [targets, setTargets] = useState(initialTargets) // daily targets
-
-    useEffect(() => {
-        const savedPlan = loadPlan();
-        if (savedPlan) {
-            setPlan(savedPlan);
-        }
-
-        setLoggedIds(loadLoggedIds());
-
+    const [plan] = useState(() => loadPlan() ?? initialPlan);  // planned meals
+    const [loggedIds, setLoggedIds] = useState(() => loadLoggedIds()); // Ids eaten today
+    const [targets] = useState(() => {
         const profile = loadProfile();
-        if (profile) {
-            setTargets(calculateTargets(profile));
-        }
-    }, []); // [] = run once only
+        return profile ? calculateTargets(profile) : initialTargets;
+    }); // daily targets
+
 
     // ---- Combine the plan and today's log ----
     // Each planned meal gets logged: true/false depending on whether its id

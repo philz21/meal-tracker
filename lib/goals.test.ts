@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { calculateTargets, defaultProfile } from "./goals";
-import type { Profile } from "./types";
 
 describe ("calculaeTargets", () => {
     it("it calculate the expected targets for the defualt profile", () => {

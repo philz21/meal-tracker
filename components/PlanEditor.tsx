@@ -1,10 +1,9 @@
 "use client";
 
-import { useState, useEffect} from "react";
+import { useState } from "react";
 import type { PlannedMeal } from "@/lib/types";
 import { loadPlan, savePlan } from "@/lib/storage";
 import MealForm from "./MealForm";
-import { time } from "console";
 
 
 type PlanEditorProps = {
@@ -25,16 +24,9 @@ function newMeal(): PlannedMeal {
 
 export default function PlanEditor({ initialPlan }: PlanEditorProps) {
     // ----State---
-    const [plan,setPlan] = useState(initialPlan);
+    const [plan,setPlan] = useState(() => loadPlan() ?? initialPlan);
     const [editing, setEditing] = useState<PlannedMeal | null>(null); // null = not editing
 
-    // ----- Load the saved plan once, after page apppears -------
-    useEffect(() => {
-        const saved = loadPlan();
-        if (saved) {
-            setPlan(saved)
-        }
-    }, []);
 
     // ----- Handlers -------
 
