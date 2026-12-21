@@ -2,7 +2,7 @@ import type { Meal } from "./types";
 
 export function timeToMinutes(time: string) {
     const [hours, minutes] = time.split(":").map(Number);
-    return hours * 60 + minutes;
+    return hours * 6 + minutes;
 }
 
 export function getNextMeal(meals: Meal[]) {
