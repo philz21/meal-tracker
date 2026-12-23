@@ -66,7 +66,8 @@ export default function MealForm({ meal, onSave, onCancel }: MealFormProps) {
                     <input
                         type="number"
                         min="0"
-                        value={draft.calories}
+                        value={draft.calories === 0 ? "" : draft.calories}
+                        placeholder="0"
                         onChange={(e) => setDraft({ ...draft, calories: Number(e.target.value) })}
                         className={inputClass}
                     />
@@ -76,7 +77,8 @@ export default function MealForm({ meal, onSave, onCancel }: MealFormProps) {
                     <input
                         type="number"
                         min="0"
-                        value={draft.protein}
+                        value={draft.protein === 0 ? "" : draft.protein}
+                        placeholder="0"
                         onChange={(e) => setDraft({ ...draft, protein: Number(e.target.value) })} // takes in the new protein value the user enters and updates it
                         className={inputClass}
                     />
@@ -86,7 +88,8 @@ export default function MealForm({ meal, onSave, onCancel }: MealFormProps) {
                     <input
                         type="number"
                         min="0"
-                        value={draft.carbs}
+                        value={draft.carbs === 0 ? "" : draft.carbs}
+                        placeholder="0"
                         onChange={(e) => setDraft({ ...draft, carbs: Number(e.target.value) })} // takes in the new protein value the user enters and updates it
                         className={inputClass}
                     />
@@ -96,7 +99,8 @@ export default function MealForm({ meal, onSave, onCancel }: MealFormProps) {
                     <input
                         type="number"
                         min="0"
-                        value={draft.fat}
+                        value={draft.fat === 0 ? "" : draft.fat}
+                        placeholder="0"
                         onChange={(e) => setDraft({ ...draft, fat: Number(e.target.value) })} // takes in the new protein value the user enters and updates it
                         className={inputClass}
                     />
