@@ -76,25 +76,31 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
 
     // visible display
     return (
-        <>
-            <NextMealCard meals={meals} caloriesLeft={caloriesLeft} onLog={toggleMeal} />
+        <div className="md:grid md:grid-cols-2 md:gap-6">
+                {/* Left column: upcoming meal, calorie ring and macros */}
+            <div>
+                <NextMealCard meals={meals} caloriesLeft={caloriesLeft} onLog={toggleMeal} />
 
-            <CalorieRing eaten={totals.calories} target={targets.calories} />
+                <CalorieRing eaten={totals.calories} target={targets.calories} />
 
-            <section className="mt-4 flex flex-col gap-4 rounded-2xl bg-white p-5">
-                {macros.map((macro) => (
-                    <MacroBar
-                        key={macro.label}
-                        label={macro.label}
-                        current={macro.current}
-                        target={macro.target}
-                        colour={macro.colour}
-                    />
-                ))}
-            </section>
-
-            <MealList meals={meals} onToggle={toggleMeal} />
-        </>
+                <section className="mt-4 flex flex-col gap-4 rounded-2xl bg-white p-5">
+                    {macros.map((macro) => (
+                        <MacroBar
+                            key={macro.label}
+                            label={macro.label}
+                            current={macro.current}
+                            target={macro.target}
+                            colour={macro.colour}
+                        />
+                    ))}
+                </section>
+            </div>
+            
+            {/* Right column: todays meals */}
+            <div>
+                <MealList meals={meals} onToggle={toggleMeal} />
+            </div>
+        </div>
     );
 }
 
