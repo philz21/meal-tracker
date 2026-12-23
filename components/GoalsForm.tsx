@@ -32,7 +32,8 @@ export default function GoalsForm() {
                     Height (cm)
                     <input
                         type="number"
-                        value={profile.heightCm}
+                        value={profile.heightCm === 0 ? "" : profile.heightCm}
+                        placeholder="0"
                         onChange={(e) => change({ ...profile, heightCm: Number(e.target.value) })}
                         className={inputClass}
                     />
@@ -42,7 +43,8 @@ export default function GoalsForm() {
                     Weight (kg)
                     <input
                         type="number"
-                        value={profile.weightKg}
+                        value={profile.weightKg === 0 ? "" : profile.weightKg}
+                        placeholder="0"
                         onChange={(e) => change({ ...profile, weightKg: Number(e.target.value) })}
                         className={inputClass}
                     />
@@ -52,7 +54,8 @@ export default function GoalsForm() {
                     Age
                     < input
                         type = "number"
-                        value = { profile.age }
+                        value = { profile.age === 0 ? "" : profile.age}
+                        placeholder="0"
                         onChange = {(e) => change({ ...profile, age: Number(e.target.value) })}
                         className = { inputClass }
                     />

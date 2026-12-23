@@ -12,6 +12,7 @@ import MacroBar from "@/components/MacroBar";
 import MealList from "@/components/MealList";
 import { calculateTargets } from "@/lib/goals";
 import { useStoredJson } from "@/lib/usedStoredJson";
+import Link from "next/link";
 
 type TodayDashboardProps = {
     initialPlan: PlannedMeal[];  // sample meals, used until a saved plan loads
@@ -27,6 +28,22 @@ export default function TodayDashboard({ initialPlan, initialTargets}: TodayDash
     const profile = useStoredJson<Profile | null>(PROFILE_KEY, null);
     
     const targets = profile ? calculateTargets(profile) : initialTargets
+
+    // No meals planned yet: point the Plan page instead of showing empty cards
+    if (plan.length === 0) {
+        return(
+            <section className="mt-4 rounded-2xl bg-white p-5 text-center">
+                <p className="front-semibold">No meals planned yet</p>
+                <p className="mt-1 text-sm text-gray-500">Add your meals to start tracking your meals</p>
+                <Link
+                    href="/plan"
+                    className="mt-4 inline-block rounded-xl bg-gray-900 px-5 py-3 font-bold text-white"
+                >
+                    Plan my meals
+                </Link>
+            </section>
+        );
+    }
 
 
     // ---- Combine the plan and today's log ----
