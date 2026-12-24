@@ -45,7 +45,7 @@ export default function NextMealCard({ meals, caloriesLeft, onLog }: NextMealCar
             </div>
             <div>
                 <h2 className="text-2xl font-semibold">{nextMeal.name}</h2>
-                <p className="h-6 text-gray-300">
+                <p className="min-h-6 text-gray-300">
                     {status && `${status} · aim for around ${aim} kcal`}
                 </p>     
             </div>
