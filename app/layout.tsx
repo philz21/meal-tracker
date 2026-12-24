@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport} from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
@@ -16,6 +16,15 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Calpal",
   description: "Meal tracker for bulking and cutting",
+  appleWebApp: {
+    capable: true,        //allows iPhone open it fullscreen
+    title: "Calpal",
+    statusBarStyle: "default",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#f5f5f4",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
