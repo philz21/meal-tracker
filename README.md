@@ -9,7 +9,7 @@ A meal planner and tracker for people trying to put on size. Plan your meals for
 <p>
   <img src="docs/screenshots/today-mobile.png" alt="Today screen on a phone" width="260" />
   <img src="docs/screenshots/plan-mobile.png" alt="Meal plan screen on a phone" width="260" />
-  <img src="docs/screenshots/Add_meal-mobile.png" alt="Add meal screen on a phone" width="260" />
+  <img src="docs/screenshots/add_meal-mobile.png" alt="Add meal screen on a phone" width="260" />
   <img src="docs/screenshots/goals-mobile.png" alt="Goals screen on a phone" width="260" />
 </p>
  
